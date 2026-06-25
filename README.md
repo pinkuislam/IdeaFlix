@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VisionScript AI
 
-## Getting Started
+A Next.js App Router SaaS starter for **VisionScript AI**. This repository
+contains only the base project structure — landing page placeholder, dashboard
+placeholder, and a shadcn/ui-compatible setup. No product features are
+implemented yet.
 
-First, run the development server:
+## Tech stack
+
+- [Next.js 16](https://nextjs.org/) (App Router)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- [ESLint](https://eslint.org/)
+- [shadcn/ui](https://ui.shadcn.com/)-compatible configuration
+
+## Requirements
+
+- Node.js 18.18+ (Node 20+ recommended)
+- npm (this project uses `package-lock.json`)
+
+## Getting started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the landing page.
+The dashboard placeholder is available at
+[http://localhost:3000/dashboard](http://localhost:3000/dashboard).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script          | Description                       |
+| --------------- | --------------------------------- |
+| `npm run dev`   | Start the development server      |
+| `npm run build` | Create a production build         |
+| `npm run start` | Run the production build          |
+| `npm run lint`  | Run ESLint                        |
 
-## Learn More
+## Adding shadcn/ui components
 
-To learn more about Next.js, take a look at the following resources:
+The project is preconfigured (`components.json`, `cn()` helper, design tokens).
+Generated components are placed in `src/components/ui`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx shadcn@latest add button
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```text
+src/
+├── app/
+│   ├── (marketing)/        # Public routes — landing page ("/")
+│   ├── (dashboard)/        # App routes — dashboard ("/dashboard")
+│   ├── api/                # Route handlers (placeholder)
+│   ├── layout.tsx          # Root layout
+│   └── globals.css         # Tailwind + design tokens
+├── components/
+│   └── ui/                 # shadcn/ui primitives
+├── lib/
+│   ├── prompts/            # AI prompt definitions (placeholder)
+│   ├── supabase/           # Supabase helpers (placeholder)
+│   └── utils.ts            # cn() helper
+└── types/                  # Shared TypeScript types
+docs/                       # Project documentation
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [`docs/architecture.md`](./docs/architecture.md) for more detail.
